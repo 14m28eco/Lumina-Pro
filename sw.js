@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lumina-pro-v1';
+const CACHE_NAME = 'lumina-pro-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -25,8 +25,23 @@ self.addEventListener('activate', event => {
 });
 
 self.addEventListener('fetch', event => {
-  if (event.request.method !== 'GET') return;
-  event.respondWith(
-    caches.match(event.request).then(cached => cached || fetch(event.request).catch(() => caches.match('./index.html')))
-  );
+  const req = event.request;
+  // API calls (dusri website) ko service worker nahi chhedega
+  if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
+
+  // App page: pehle internet se nayi file, offline ho to cache se
+  if (req.mode === 'navigate') {
+    event.respondWith(
+      fetch(req, { cache: 'no-cache' }).then(res => {
+        if (res.ok) {
+          const copy = res.clone();
+          event.waitUntil(caches.open(CACHE_NAME).then(c => c.put(req, copy)));
+        }
+        return res;
+      }).catch(() => caches.match(req).then(r => r || caches.match('./index.html')))
+    );
+    return;
+  }
+
+  event.respondWith(caches.match(req).then(cached => cached || fetch(req)));
 });
