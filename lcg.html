@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Lumina Colour Guide</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.55 system-ui,sans-serif;background:#f6f4ff;color:#17132b}
+#sp{position:fixed;inset:0;z-index:9;background:#120c2b;display:grid;place-content:center;justify-items:center;color:#fff;transition:opacity .6s}
+#sp.out{opacity:0;pointer-events:none}
+.orb{width:150px;height:150px;border-radius:50%;background:conic-gradient(#e33,#f90,#fe2,#3b5,#19b,#36d,#83c,#e33);-webkit-mask:radial-gradient(circle,#0000 42%,#000 43%);mask:radial-gradient(circle,#0000 42%,#000 43%);animation:spin 2.6s cubic-bezier(.2,.8,.2,1)}
+@keyframes spin{from{transform:rotate(-540deg) scale(0)}}
+#sp h1{margin:18px 0 0;font-size:30px;letter-spacing:1px}
+#sp h1 span{display:inline-block;animation:pop .6s both}
+@keyframes pop{from{opacity:0;transform:translateY(30px) scale(.4)}}
+main{max-width:720px;margin:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 14px 40px}
+header{text-align:center;font-weight:800;font-size:22px}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+nav button{border:0;border-radius:22px;padding:22px 8px;font:800 20px system-ui;color:#fff;opacity:.5;background:linear-gradient(135deg,#ff5f8f,#7a5cff,#19c3c0)}
+nav button+button{background:linear-gradient(135deg,#3a3553,#8b7fb8)}
+nav button.on{opacity:1;box-shadow:0 10px 24px #7a5cff66}
+section{background:#fff;border-radius:22px;padding:16px;margin:14px 0;box-shadow:0 4px 18px #3a1a7014}
+h2{margin:0 0 8px;font-size:18px;color:#6a45e8}p{margin:8px 0}
+svg{display:block;max-width:100%;margin:auto}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.chips button{border:0;border-radius:99px;padding:8px 12px;background:#ece8ff;color:#17132b;font:600 13px system-ui}
+.chips button.on{background:#7a5cff;color:#fff}
+.strip{display:flex;border-radius:12px;overflow:hidden;margin:6px 0;height:38px;border:1px solid #0001}.strip i{flex:1}
+.row{display:flex;gap:8px;align-items:center;margin:7px 0;flex-wrap:wrap}
+.dot{width:30px;height:30px;border-radius:50%;display:inline-block;border:1px solid #0002}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.box{background:#f6f4ff;border-radius:14px;padding:10px;text-align:center}
+input[type=range]{width:100%;accent-color:#7a5cff}
+details{background:#f6f4ff;border-radius:12px;padding:9px 12px;margin:6px 0}summary{font-weight:700}
+.hide{display:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Manrope:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{background:#f3eee6;color:#1d1a17;font:500 15px/1.65 Manrope,system-ui,sans-serif}
+header{font:800 34px/1.1 Fraunces,Georgia,serif;text-align:left;padding:10px 4px 0;letter-spacing:-.5px}
+header small{display:block;font:700 11px Manrope,system-ui;letter-spacing:3px;color:#a1613a;margin-bottom:6px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:3;gap:0;background:#1d1a17;padding:5px;border-radius:99px;box-shadow:0 12px 26px #1d1a1740}
+nav button,nav button+button{background:none;color:#cfc6ba;border-radius:99px;padding:12px;font:700 15px Manrope,system-ui;opacity:1;box-shadow:none}
+nav button.on{background:#f8f4ed;color:#1d1a17;box-shadow:none}
+section{background:#fffdf9;border:1px solid #1d1a1712;border-radius:18px;box-shadow:0 1px 2px #0000000a,0 16px 40px -24px #5b3a2055;padding:20px 18px;counter-increment:ch;transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}
+section.wait{opacity:0;transform:translateY(34px)}
+main{counter-reset:ch}
+h2{font:600 22px/1.25 Fraunces,Georgia,serif;color:#1d1a17}
+h2::before{content:counter(ch,decimal-leading-zero);display:block;font:700 11px Manrope,system-ui;letter-spacing:2px;color:#a1613a;margin-bottom:4px}
+.chips button{background:#f1ebe1;border-radius:99px}.chips button.on{background:#1d1a17;color:#fff}
+.box,details{background:#f6f1e8}.strip{height:42px}input[type=range]{accent-color:#a1613a}
+.auto{width:100%;border-radius:14px;margin:8px 0}
+.wh{animation:roll 1.4s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes roll{to{transform:rotate(360deg)}}
+.body{animation:bob .45s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-1.6px)}}
+.road{stroke-dasharray:18 14;animation:road .6s linear infinite}@keyframes road{to{stroke-dashoffset:-32}}
+table{width:100%;border-collapse:collapse;font-size:13px}td{padding:9px 4px;border-top:1px solid #1d1a1714;vertical-align:top}
+#sp{background:#f3eee6;color:#1d1a17;display:block}
+#sp canvas{position:absolute;inset:0;width:100%;height:100%}
+#sp h1{position:absolute;left:0;right:0;top:42%;margin:0;text-align:center;font:800 44px/1.05 Fraunces,Georgia,serif;animation:rise 1.1s 1.5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(22px);filter:blur(8px)}}
+</style><style>
+.draw{stroke-dasharray:1 2;animation:draw 4s ease-in-out infinite both}@keyframes draw{0%{stroke-dashoffset:1}45%,90%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}}
+.dab{animation:dab 4s infinite both}@keyframes dab{0%{opacity:0}20%,90%{opacity:1}100%{opacity:0}}
+.wipe{animation:wipe 4s ease-in-out infinite}@keyframes wipe{0%{clip-path:inset(0 100% 0 0)}60%,100%{clip-path:inset(0)}}
+.breathe{animation:br 2.5s ease-in-out infinite alternate;transform-origin:center;transform-box:fill-box}@keyframes br{to{transform:scaleX(1.25)}}
+.pulse{animation:pl 1.8s ease-in-out infinite}@keyframes pl{50%{transform:scale(1.15)}}
+section:not(.wait) .strip{animation:grow 1.2s cubic-bezier(.2,.7,.2,1)}@keyframes grow{from{clip-path:inset(0 100% 0 0)}}
+section:not(.wait) svg rect[rx="8"]{transform-box:fill-box;transform-origin:bottom}section:not(.wait)>svg rect[rx="8"]{animation:up 1.2s both}@keyframes up{from{transform:scaleY(0)}}
+#w1 svg{animation:turn 1.6s cubic-bezier(.2,.8,.2,1)}@keyframes turn{from{transform:rotate(-200deg) scale(.5);opacity:0}}
+#hw polygon{stroke-dasharray:700;animation:pg 1.2s}@keyframes pg{from{stroke-dashoffset:700}}
+.dot{transition:transform .3s}.box svg{width:100%}
+</style></head><body>
+<div id="sp"><canvas id="pc"></canvas><h1>Lumina<br>Colour Guide</h1></div>
+<main><header><small>LUMINA STUDIO</small>The book of<br>colour and light</header>
+<nav><button id="bc" class="on">Color</button><button id="bs">Shading</button></nav>
+<div id="color"></div><div id="shade" class="hide"></div></main>
+<script>
+const $=i=>document.getElementById(i);
+setTimeout(()=>$('sp').classList.add('out'),3800);$('sp').onclick=()=>$('sp').classList.add('out');
+const N=['Red','Red-Orange','Orange','Yellow-Orange','Yellow','Yellow-Green','Green','Blue-Green','Blue','Blue-Violet','Violet','Red-Violet'],
+C=['#e32227','#f0541e','#f68a1e','#fab416','#fce31f','#a5cd39','#30a850','#169b97','#1e62c4','#4a3fb0','#7c2fa0','#b82170'];
+const sec=(t,h)=>`<section><h2>${t}</h2>${h}</section>`;
+const mix=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.substr(i,2),16)*(1-t)+parseInt(b.substr(i,2),16)*t).toString(16).padStart(2,'0')).join('');
+const strip=a=>`<div class="strip">${a.map(c=>`<i style="background:${c}"></i>`).join('')}</div>`;
+const dots=a=>a.map(c=>`<span class="dot" style="background:${c}"></span>`).join('');
+const pt=(r,i)=>{const a=(i*30-90)*Math.PI/180;return[150+r*Math.cos(a),150+r*Math.sin(a)]};
+function wheel(on){const seg=C.map((c,i)=>`<path d="M${pt(140,i-.5)}A140 140 0 0 1 ${pt(140,i+.5)}L${pt(78,i+.5)}A78 78 0 0 0 ${pt(78,i-.5)}Z" fill="${!on||on.includes(i)?c:'#e4e0ef'}" stroke="#fff" stroke-width="3" data-i="${i}"/>`).join('');
+return`<svg viewBox="0 0 300 300" width="300">${seg}${on&&on.length>1?`<polygon points="${on.map(i=>pt(70,i))}" fill="#7a5cff22" stroke="#6a45e8" stroke-width="3"/>`:''}</svg>`}
+const H=[['Complementary',[0,6],'Opposite colours. Strongest contrast, ideal for a focal point.'],['Analogous',[0,1,2],'Neighbouring colours. Calm and natural, like a sunset or forest.'],['Triadic',[0,4,8],'Three evenly spaced colours. Lively and festive.'],['Split',[0,5,7],'One colour plus both neighbours of its opposite. Contrast without harshness.'],['Tetradic',[0,2,6,8],'Two opposite pairs. Let one lead.'],['Square',[0,3,6,9],'Four evenly spaced colours. Good for patterns; add neutrals.'],['Mono',[0],'Light and dark versions of one colour. Simple and elegant.']];
+let hm=0,base=0;
+const P=[['Red','#e32227','love, energy','danger, anger'],['Orange','#f68a1e','warmth, enthusiasm','restlessness'],['Yellow','#fce31f','joy, hope','caution'],['Green','#30a850','nature, freshness','envy'],['Blue','#1e62c4','trust, peace','sadness'],['Violet','#7c2fa0','imagination, royalty','mystery'],['Pink','#f27fae','tenderness','childishness'],['Brown','#7b4e2d','earthiness','dullness'],['White','#ffffff','cleanliness','emptiness'],['Black','#1f1a20','power, elegance','fear, mourning']];
+const Q=[['Opposite of yellow?','Violet'],['Colour + white = ?','Tint'],['Red + hari roshni = ?','Yellow'],['K in CMYK?','Key (black)'],['Split complement of blue?','Red-Orange and Yellow-Orange']];
+const circles=(cols,mode,bg)=>`<svg viewBox="0 0 120 110" width="150" style="background:${bg};border-radius:12px;isolation:isolate">${[[60,40],[45,68],[75,68]].map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="28" fill="${cols[i]}" style="mix-blend-mode:${mode}"/>`).join('')}</svg>`;
+$('color').innerHTML=
+sec('What is colour?','<p>Colour comes from light. An object absorbs some light and reflects the rest; the reflected light is the colour we see.</p>')+
+sec('The 12-colour wheel',`<div id="w1">${wheel()}</div><p id="wn" style="text-align:center;font-weight:700">Tap any colour</p><p><b>Primary:</b> ${dots([C[0],C[4],C[8]])} <br><b>Secondary</b> (two primaries mixed)</p>${[[0,4,2],[4,8,6],[8,0,10]].map(a=>`<div class="row">${dots([C[a[0]]])}+${dots([C[a[1]]])}=${dots([C[a[2]]])} ${N[a[2]]}</div>`).join('')}<p><b>Tertiary:</b> a primary plus its neighbouring secondary, such as Yellow-Green.</p>`)+
+sec('Colour harmony','<div class="chips" id="hc"></div><div id="hw"></div><div id="hs"></div><p id="hp"></p>')+
+sec('Tint, Tone, Shade','<div class="chips" id="tc"></div><div id="ts"></div>')+
+sec('Hue, Value, Saturation',`<p><b>Hue</b> (the colour's name)</p>${strip(C)}<p><b>Value</b> (light to dark)</p>${strip([.85,.6,.3,0].map(t=>mix('#1e62c4','#ffffff',t)).concat([.3,.6,.85].map(t=>mix('#1e62c4','#000000',t))))}<p><b>Saturation</b> (vivid to muted)</p>${strip([0,.2,.4,.6,.8,1].map(t=>mix('#e32227','#87807f',t)))}`)+
+sec('Warm, Cool, Neutral',`<p>Warm colours seem to come closer.</p>${strip([11,0,1,2,3,4].map(i=>C[i]))}<p>Cool colours seem to move away.</p>${strip(C.slice(5,11))}<p>Neutrals give other colours room to breathe.</p>${strip(['#fff','#d6d2d0','#8f8b8a','#1f1a20','#efe1cc','#7b4e2d'])}`)+
+sec('60-30-10 graph',`<svg viewBox="0 0 300 150">${[[60,'#c3d4ee','Main'],[30,'#1e62c4','Support'],[10,'#f68a1e','Accent']].map((b,i)=>`<rect x="${30+i*90}" y="${120-b[0]*1.7}" width="62" height="${b[0]*1.7}" rx="8" fill="${b[1]}"/><text x="${61+i*90}" y="138" text-anchor="middle" font-size="12" fill="currentColor">${b[2]} ${b[0]}%</text>`).join('')}</svg><p>Keep the accent brightest, where you want the eye to go.</p>`)+
+sec('The magic of contrast',`<div class="row" style="justify-content:center">${['#241f30','#f1ece8','#f68a1e'].map(c=>`<span style="background:${c};padding:24px;border-radius:12px"><i style="display:block;width:34px;height:34px;background:#8f8b90"></i></span>`).join('')}</div><p>All three greys are identical, yet each background changes how they look.</p><p>Seven contrasts: hue, light-dark, cold-warm, opposite, simultaneous, saturation and quantity.</p>`)+
+sec('Colour and mood',P.map(a=>`<div class="row">${dots([a[1]])}<b>${a[0]}</b> ${a[2]} / ${a[3]}</div>`).join('')+'<p><small>Meanings change with culture and place.</small></p>')+
+sec('Models: RYB, RGB, CMYK',`<div class="grid"><div class="box">${circles(['#f00','#0f0','#00f'],'screen','#17131c')}<b>RGB</b><br>Screens. Light adds up to white.</div><div class="box">${circles(['#0ff','#f0f','#ff0'],'multiply','#fff')}<b>CMYK</b><br>Printing with ink. K = black.</div><div class="box"><p>${dots([C[0],C[4],C[8]])}</p><b>RYB</b><br>Paint and pencils.</div></div>`)+
+sec('Ready combos',[['Fair',['#e32227','#fab416','#30a850','#f27fae']],['Village',['#30a850','#a5cd39','#7b4e2d','#8ecae6']],['Night',['#1b2a5e','#4a3fb0','#fab416','#f8e9a1']],['Sunset',['#f68a1e','#fab416','#f27fae','#7c2fa0']],['Rain',['#8b95a5','#1e62c4','#4a5266','#fce31f']]].map(a=>`<b>${a[0]}</b>${strip(a[1])}`).join(''))+
+sec('Quiz: tap for the answer',Q.map(q=>`<details><summary>${q[0]}</summary>${q[1]}</details>`).join(''));
+const chips=(el,names,cur,fn)=>{el.innerHTML=names.map((n,i)=>`<button class="${i===cur?'on':''}">${n}</button>`).join('');[...el.children].forEach((b,i)=>b.onclick=()=>fn(i))};
+function harmony(){const set=H[hm][1].map(i=>(i+base)%12);chips($('hc'),H.map(h=>h[0]),hm,i=>{hm=i;harmony()});$('hw').innerHTML=wheel(set);$('hs').innerHTML=strip(H[hm][0]==='Mono'?[.7,.4,0].map(t=>mix(C[base],'#ffffff',t)).concat(mix(C[base],'#000000',.5)):set.map(i=>C[i]));$('hp').textContent=H[hm][2]+' (Tap the wheel to change the base colour.)'}
+$('hw').onclick=e=>{const i=e.target.dataset.i;if(i!=null){base=+i;harmony()}};
+function tints(k){chips($('tc'),[0,4,6,8,10].map(i=>N[i]),k,tints);const c=C[[0,4,6,8,10][k]];$('ts').innerHTML=[['Tint (+safed)','#ffffff'],['Tone (+grey)','#808080'],['Shade (+kaala)','#000000']].map(a=>`<b>${a[0]}</b>${strip([0,.2,.4,.6,.8].map(t=>mix(c,a[1],t)))}`).join('')}
+$('w1').onclick=e=>{const i=e.target.dataset.i;if(i!=null)$('wn').textContent=N[i]+' '+C[i]};
+harmony();tints(0);
+
+/* shading */
+const ink='#2b2640',pencil=d=>`<path d="${d}" fill="none" stroke="${ink}" stroke-width="1.8" stroke-linecap="round" pathLength="1" class="draw" style="animation-delay:${Math.random()*1.6}s"/>`;
+const rnd=(n,f)=>[...Array(n)].map((_,i)=>f(i)).join(''),R=Math.random;
+const tile=(name,tip,art,i)=>`<div class="box"><svg viewBox="0 0 100 70"><clipPath id="k${i}"><rect x="4" y="4" width="92" height="62" rx="8"/></clipPath><rect x="4" y="4" width="92" height="62" rx="8" fill="#fff"/><g clip-path="url(#k${i})">${art}</g></svg><b>${name}</b><br><small>${tip}</small></div>`;
+const TECH=[['Hatching','Parallel lines; closer means darker.',rnd(24,i=>pencil(`M${i*i*.22-30} 70l40 -70`))],
+['Cross-hatching','Two directions build depth.',rnd(16,i=>pencil(`M${i*8-30} 70l40 -70`)+pencil(`M${i*8-10} 0l40 70`))],
+['Contour hatching','Lines follow the form.',rnd(12,i=>pencil(`M4 ${i*7}Q50 ${i*7+22} 96 ${i*7}`))],
+['Stippling','Dots build tone and texture.',rnd(220,i=>`<circle class="dab" cx="${4+92*Math.sqrt(R())}" cy="${4+62*R()}" r="1.1" fill="${ink}" style="animation-delay:${R()*2}s"/>`)],
+['Scumbling','Loose loops for rough surfaces.',rnd(70,i=>{const x=4+92*Math.sqrt(R()),y=4+62*R();return pencil(`M${x} ${y}q9 -9 3 3t-7 -2`)})],
+['Smooth blending','Soft, seamless change.','<linearGradient id="bl"><stop stop-color="#fff"/><stop offset="1" stop-color="#2b2640"/></linearGradient><rect class="wipe" width="100" height="70" fill="url(#bl)"/>'],
+['Circular shading','Tiny circles hide stroke marks.',rnd(90,i=>{const x=4+92*Math.sqrt(R()),y=4+62*R();return pencil(`M${x} ${y}a4 4 0 1 1 -1 -1`)})],
+['Pressure shading','Press harder to darken.',rnd(7,i=>`<rect class="dab" x="${4+i*13.2}" y="4" width="13.4" height="62" fill="${mix('#ffffff',ink,i/6)}" style="animation-delay:${i*.25}s"/>`)]];
+const sweep=(id,c)=>`<radialGradient id="${id}" cx="30%" cy="30%" r="85%"><stop stop-color="#fff"/><stop offset=".4" stop-color="${c}"/><stop offset="1" stop-color="#211c33"/><animate attributeName="cx" values="25%;75%;25%" dur="5s" repeatCount="indefinite"/></radialGradient>`;
+const face=(d,vals)=>`<path d="${d}" fill="#999"><animate attributeName="fill" values="${vals}" dur="5s" repeatCount="indefinite"/></path>`;
+const shadow='<ellipse cy="86" rx="34" ry="6" fill="#0002"><animate attributeName="cx" values="66;34;66" dur="5s" repeatCount="indefinite"/></ellipse>';
+const FORMS=[['Sphere',sweep('f0','#f68a1e')+'<circle cx="50" cy="50" r="34" fill="url(#f0)"/>'],
+['Cube',face('M22 36L50 50V84L22 70Z','#f3b267;#9a5312;#f3b267')+face('M50 50L78 36V70L50 84Z','#9a5312;#f3b267;#9a5312')+face('M22 36L50 22L78 36L50 50Z','#ffd9a8;#ffd9a8;#ffd9a8')],
+['Cylinder','<linearGradient id="f2"><stop stop-color="#7a3d0c"/><stop stop-color="#ffd9a8"><animate attributeName="offset" values=".2;.8;.2" dur="5s" repeatCount="indefinite"/></stop><stop offset="1" stop-color="#7a3d0c"/></linearGradient><path d="M24 28V76A26 9 0 0 0 76 76V28Z" fill="url(#f2)"/><ellipse cx="50" cy="28" rx="26" ry="9" fill="#ffd9a8"/>'],
+['Cone','<linearGradient id="f3"><stop stop-color="#7a3d0c"/><stop stop-color="#ffd9a8"><animate attributeName="offset" values=".25;.75;.25" dur="5s" repeatCount="indefinite"/></stop><stop offset="1" stop-color="#7a3d0c"/></linearGradient><path d="M50 14L80 76A30 9 0 0 1 20 76Z" fill="url(#f3)"/>']];
+const PARTS=[['Highlight',38,34,'The brightest spot, facing the light.'],['Midtone',60,44,'The true colour of the object.'],['Core shadow',68,66,'The darkest band on the object.'],['Reflected light',62,80,'A faint bounce from the ground.'],['Cast shadow',82,88,'The shadow thrown on the surface.']];
+$('shade').innerHTML=
+sec('Move the torch','<div id="ball"></div><div class="chips" id="bcol"></div><p style="text-align:center">Drag the torch around the ball. Tap the ball to pour a new colour mix.</p>')+
+sec('Anatomy of light','<svg viewBox="0 0 110 100" width="270"><radialGradient id="an" cx="32%" cy="28%" r="80%"><stop stop-color="#fff"/><stop offset=".35" stop-color="#b9b4c8"/><stop offset=".75" stop-color="#3a3452"/><stop offset="1" stop-color="#77708c"/></radialGradient><ellipse cx="70" cy="88" rx="34" ry="7" fill="#0003"/><circle cx="50" cy="50" r="36" fill="url(#an)"/><circle id="mk" r="6" fill="none" stroke="#e32227" stroke-width="1.8" style="transition:.6s"/></svg><p id="mt" style="text-align:center"></p>')+
+sec('Shading techniques','<div class="grid">'+TECH.map((t,i)=>tile(...t,i)).join('')+'</div>')+
+sec('Shading the basic forms','<div class="grid">'+FORMS.map(f=>`<div class="box"><svg viewBox="0 0 100 95">${shadow}${f[1]}</svg><b>${f[0]}</b></div>`).join('')+'</div>')+
+sec('Hard light and soft light','<div class="grid">'+[['Hard light','Sharp shadow edges.',0],['Soft light','Blurred, gentle edges.',5]].map(l=>`<div class="box"><svg viewBox="0 0 100 80"><ellipse class="breathe" cx="62" cy="66" rx="30" ry="8" fill="#0007" style="filter:blur(${l[2]}px)"/><circle cx="46" cy="40" r="26" fill="#f68a1e"/></svg><b>${l[0]}</b><br><small>${l[1]}</small></div>`).join('')+'</div>')+
+sec('Value scale',`<div class="strip">${rnd(9,i=>`<i class="dab" style="background:${mix('#ffffff',ink,i/8)};animation-delay:${i*.18}s"></i>`)}</div><p>Use clear light, middle and dark values.</p>`)+
+sec('Colour pencil in six steps',['Choose the light direction and keep it.','Pick 2–3 main colours and test them.','Work from light to dark.','Build thin layers; do not scrub.','Add a little opposite colour to shadows.','Leave the paper white for highlights.'].map((t,i)=>`<div class="row"><span class="dot pulse" style="background:#fab416;text-align:center;font-weight:800;animation-delay:${i*.3}s">${i+1}</span><span style="flex:1">${t}</span></div>`).join(''));
+/* liquid marble ball lit by the torch, pixel by pixel */
+$('ball').innerHTML='<canvas width="600" height="500" style="width:100%;touch-action:none;cursor:grab;display:block"></canvas>';
+$('bcol').remove();
+const cv=$('ball').firstChild,X=cv.getContext('2d'),S=264,RB=132,off=document.createElement('canvas');off.width=off.height=S;
+const O=off.getContext('2d'),img=O.createImageData(S,S),PAL=['#1b1f6b','#1e78d6','#19c3b1','#f7f1e3','#ffb01f','#ef3e5b','#8a2fb8'].map(h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)));
+const px=[];let lx=130,ly=120;
+function pour(seed){px.length=0;for(let j=0;j<S;j++)for(let i=0;i<S;i++){const x=(i+.5)/RB-1,y=(j+.5)/RB-1,q=x*x+y*y;if(q>1)continue;const z=Math.sqrt(1-q);
+/* swirl and warp the surface to get poured-paint ribbons */
+let u=x/(.55+z*.6),v=y/(.55+z*.6);const t=2.6*Math.exp(-(u*u+v*v)*1.3)+seed,c=Math.cos(t),n=Math.sin(t);[u,v]=[u*c-v*n,u*n+v*c];
+for(let k=1;k<4;k++){u+=.55/k*Math.sin(k*2.3*v+seed*k);v+=.55/k*Math.cos(k*2.1*u+seed*2)}
+let f=((u*1.1+v*.7)*1.5%PAL.length+PAL.length)%PAL.length;const k=f|0;let m=Math.min(1,Math.max(0,(f-k-.35)/.3));const A=PAL[k],B=PAL[(k+1)%PAL.length];
+px.push([(j*S+i)*4,x,y,z,A[0]+(B[0]-A[0])*m,A[1]+(B[1]-A[1])*m,A[2]+(B[2]-A[2])*m,Math.min(1,(1-Math.sqrt(q))*RB)])}}
+function ball(){const dx=lx-300,dy=ly-250,d=Math.hypot(dx,dy)||1,ux=dx/d,uy=dy/d,lz=Math.max(.15,1.5-d/200),m=Math.hypot(ux,uy,lz),L=[ux/m,uy/m,lz/m];
+const h=Math.hypot(L[0],L[1],L[2]+1),H=[L[0]/h,L[1]/h,(L[2]+1)/h],D=img.data;
+for(const[o,x,y,z,r,g,b,al]of px){const dif=Math.max(0,x*L[0]+y*L[1]+z*L[2]),sp=Math.pow(Math.max(0,x*H[0]+y*H[1]+z*H[2]),70)*235,bounce=Math.max(0,y)*(1-z)*.22,I=.3+dif*.9+bounce;
+D[o]=r*I+sp;D[o+1]=g*I+sp;D[o+2]=b*I+sp;D[o+3]=al*255}
+O.putImageData(img,0,0);X.clearRect(0,0,600,500);
+/* shadow: opposite the torch, longer when the light is low */
+const len=40+70*(1-L[2]);X.save();X.translate(300-ux*len,388-uy*14);X.scale(1+Math.abs(ux)*(1-L[2])*.9,.2);const sg=X.createRadialGradient(0,0,20,0,0,135);sg.addColorStop(0,'#1a123088');sg.addColorStop(1,'#1a123000');X.fillStyle=sg;X.beginPath();X.arc(0,0,135,0,7);X.fill();X.restore();
+/* beam starts exactly at the lens */
+const tx=lx-ux*25,ty=ly-uy*25,bg=X.createLinearGradient(tx,ty,300,250);bg.addColorStop(0,'#ffd43b88');bg.addColorStop(1,'#ffd43b10');X.fillStyle=bg;X.beginPath();X.moveTo(tx-uy*13,ty+ux*13);X.lineTo(300-uy*RB,250+ux*RB);X.lineTo(300+uy*RB,250-ux*RB);X.lineTo(tx+uy*13,ty-ux*13);X.fill();
+X.drawImage(off,300-RB,250-RB);torch(Math.atan2(-dy,-dx))}
+function torch(ang){X.save();X.translate(lx,ly);X.rotate(ang);X.lineWidth=4;X.lineJoin=X.lineCap='round';X.strokeStyle='#d99a00';X.fillStyle='#ffd43b';
+X.beginPath();X.roundRect(-30,-8,34,16,4);X.fill();X.stroke();X.beginPath();X.moveTo(4,-8);X.lineTo(23,-15);X.lineTo(23,15);X.lineTo(4,8);X.closePath();X.fill();X.stroke();X.restore()}
+let queued=false;const draw=()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;ball()})}};
+const move=e=>{const r=cv.getBoundingClientRect(),k=600/r.width;lx=Math.max(40,Math.min(560,(e.clientX-r.left)*k));ly=Math.max(40,Math.min(460,(e.clientY-r.top)*k));const dx=lx-300,dy=ly-250,d=Math.hypot(dx,dy);if(d<175){lx=300+(d?dx/d:0)*175;ly=250+(d?dy/d:-1)*175}draw()};
+let sx,sy,seed=1.4;cv.onpointerdown=e=>{const r=cv.getBoundingClientRect(),k=600/r.width;sx=(e.clientX-r.left)*k;sy=(e.clientY-r.top)*k;cv.setPointerCapture(e.pointerId);if(Math.hypot(sx-300,sy-250)<RB){seed+=1.7;pour(seed);draw()}else move(e)};
+cv.onpointermove=e=>{if(!cv.hasPointerCapture(e.pointerId)||Math.hypot(sx-300,sy-250)<RB)return;move(e)};
+pour(seed);ball();
+let pi=0;const part=()=>{const p=PARTS[pi++%5];$('mk').setAttribute('cx',p[1]);$('mk').setAttribute('cy',p[2]);$('mt').innerHTML=`<b>${p[0]}</b><br>${p[3]}`};part();setInterval(part,2200);
+const tab=s=>{$('color').classList.toggle('hide',s);$('shade').classList.toggle('hide',!s);$('bs').classList.toggle('on',s);$('bc').classList.toggle('on',!s)};
+$('bc').onclick=()=>tab(false);$('bs').onclick=()=>tab(true);
+
+/* paint drops: fall under gravity, then spread */
+(()=>{const cv=$('pc'),g=cv.getContext('2d'),W=cv.width=innerWidth,H=cv.height=innerHeight,col=['#d9342b','#e9a21b','#1f5fb8','#2f8f5b','#7a2f86','#e8641d'];
+const D=col.map((c,i)=>({c,x:W*[.18,.82,.16,.84,.34,.7][i],ty:H*[.2,.17,.74,.72,.86,.88][i],y:-40,v:0,t:i*.16,r:0,R:34+Math.random()*30,s:[...Array(14)].map(()=>[Math.random()*6.3,1.2+Math.random()*.8,3+Math.random()*6])}));
+let t0;const f=t=>{t0??=t;const T=(t-t0)/1000;g.clearRect(0,0,W,H);for(const d of D){if(T<d.t)continue;g.fillStyle=d.c;
+if(d.y<d.ty){d.v+=1.1;d.y=Math.min(d.ty,d.y+d.v);g.beginPath();g.ellipse(d.x,d.y,9,9+d.v*.5,0,0,7);g.fill()}
+else{d.r+=(d.R-d.r)*.09;const k=d.r/d.R;g.beginPath();for(let a=0;a<6.4;a+=.2){const q=d.r*(1+.09*Math.sin(a*5+d.R)+.05*Math.sin(a*9));g.lineTo(d.x+q*Math.cos(a),d.y+q*Math.sin(a))}g.fill();for(const[a,m,z]of d.s){g.beginPath();g.arc(d.x+Math.cos(a)*d.R*m*k,d.y+Math.sin(a)*d.R*m*k,z*k,0,7);g.fill()}}}
+if(T<4.5)requestAnimationFrame(f)};requestAnimationFrame(f)})();
+
+/* our own auto rickshaw, recoloured for every idea */
+function auto(sky,body,roof,accent,ground){return`<svg class="auto" viewBox="0 0 300 170"><rect width="300" height="170" fill="${sky}"/><circle cx="248" cy="34" r="17" fill="${accent}"/><path d="M0 128Q70 96 150 122T300 108V170H0Z" fill="${mix(ground,'#ffffff',.35)}"/><rect y="138" width="300" height="32" fill="${ground}"/><path class="road" d="M0 160H300" stroke="#ffffff66" stroke-width="3"/><ellipse cx="148" cy="143" rx="92" ry="6" fill="#0003"/>
+<g class="body"><path d="M66 120V64Q70 36 112 34H170Q196 36 206 62L218 88Q240 92 240 112V126H66Z" fill="${body}"/><path d="M66 66Q70 36 112 34H170Q196 36 206 62L198 63Q188 45 168 45H112Q82 45 78 68V92H66Z" fill="${roof}"/><path d="M86 56H126V90H86ZM134 56H184L198 88H134Z" fill="#fff" opacity=".82"/><path d="M190 88L172 62" stroke="${roof}" stroke-width="4"/><path d="M66 102H176V110H66Z" fill="${accent}"/><path d="M66 118H240V126H66Z" fill="#0003"/><circle cx="233" cy="104" r="6" fill="#fff4bd"/></g>
+${[96,208].map(x=>`<circle cx="${x}" cy="128" r="18" fill="#1d1a17"/><g class="wh"><circle cx="${x}" cy="128" r="8" fill="#d9d4cc"/><path d="M${x-8} 128h16M${x} 120v16" stroke="#6b655e" stroke-width="2"/></g>`).join('')}</svg>`}
+const A=[['#cfe0f5','#f68a1e','#1e62c4','#f68a1e','#1b4a8c'],['#fde3a7','#f68a1e','#b4621a','#fce31f','#8a4b12'],['#fff3b8','#e32227','#1e62c4','#fce31f','#1e4f9c'],['#d3e0f4','#f0541e','#1e62c4','#fab416','#173c78'],['#bcd0ee','#30a850','#e32227','#f68a1e','#1f5d30'],['#cbe8d2','#fab416','#4a3fb0','#e32227','#332a78'],['#0f2445','#1e62c4','#12386f','#a9c6ee','#0b1b36']];
+const h0=harmony;harmony=function(){h0();$('hs').insertAdjacentHTML('afterbegin',auto(...(base?(()=>{const k=H[hm][1].map(i=>C[(i+base)%12]),m=k[0],n=k[1]||mix(m,'#ffffff',.45),o=k[2]||n;return[mix(m,'#ffffff',.75),n,m,o,mix(m,'#000000',.4)]})():A[hm])))};harmony();$('hc').querySelectorAll('button')[0].click();
+
+$('color').insertAdjacentHTML('beforeend',
+sec('One auto, three moods',[['Joy: warm and vivid',['#fff09a','#e32227','#8c1518','#fce31f','#a85e14']],['Sadness: cool and muted',['#aab6c6','#51719f','#3b4966','#cfd8e4','#586074']],['Mystery: dark with one glowing accent',['#231c40','#4e2266','#1d1535','#a5cd39','#120e26']]].map(m=>auto(...m[1])+`<p><b>${m[0]}</b></p>`).join(''))+
+sec('Seven contrasts, shown','<table>'+[['Hue',['#e32227','#fce31f','#1e62c4']],['Light-Dark',['#f8e9a1','#221b4d']],['Cold-Warm',['#169b97','#f0541e']],['Opposite',['#7c2fa0','#fce31f']],['Simultaneous',['#241f30','#8f8b90','#f68a1e']],['Saturation',['#e32227','#a96b6d']],['Quantity',['#7c2fa0','#7c2fa0','#7c2fa0','#fce31f']]].map(r=>`<tr><td><b>${r[0]}</b></td><td>${strip(r[1])}</td></tr>`).join('')+'</table>')+
+sec('Common mistakes and fixes','<table>'+[['Using every colour in the box','2–3 main colours plus neutrals'],['Everything vivid','One focal point, the rest calm'],['Plain black shadows','A darker tone plus a little opposite colour'],['Object and background look alike','Put dark against light'],['Empty background','Add a light wash of one colour']].map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td></tr>`).join('')+'</table>')+
+sec('Cheat sheet','<div class="grid">'+H.map(h=>`<div class="box">${wheel(h[1]).replace('width="300"','width="110"')}<b>${h[0]}</b></div>`).join('')+'</div>'));
+$('shade').insertAdjacentHTML('afterbegin',sec('A sphere in three steps','<div class="grid">'+['Light base','Build the darks','Shadow and highlight'].map((t,i)=>`<div class="box"><svg viewBox="0 0 100 100" width="100"><defs><radialGradient id="s${i}" cx="35%" cy="30%" r="80%"><stop stop-color="${['#f9a654','#fbb566','#ffd9a8'][i]}"/><stop offset=".45" stop-color="${['#f9a654','#ee9138','#f68a1e'][i]}"/><stop offset="1" stop-color="${['#f9a654','#c9701c','#6d4a4a'][i]}"/></radialGradient></defs>${i>1?'<ellipse cx="58" cy="88" rx="36" ry="7" fill="#7fa2d8"/>':''}<circle cx="50" cy="48" r="38" fill="url(#s${i})"/>${i>1?'<ellipse cx="36" cy="32" rx="8" ry="5" fill="#fff"/>':''}</svg><b>${i+1}. ${t}</b></div>`).join('')+'</div>'));
+const io=new IntersectionObserver(a=>a.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('wait');io.unobserve(e.target)}}),{threshold:.06});
+document.querySelectorAll('section').forEach(n=>{n.classList.add('wait');io.observe(n)});
+</script></body></html>
